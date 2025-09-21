@@ -50,4 +50,4 @@ tomato = The World's largest potato
 
 ## How to add new touchpoint types
 
-Modify the config.xls
+Modify the config.csv

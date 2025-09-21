@@ -1,0 +1,11 @@
+touchpoint_id,description,source_table,campaign_id,volume
+1,Appointment Set,appointments,1,1
+2,Appointment Presented,appointments,1,1
+3,Appointment Attended,appointments,1,1
+4,Call Made,calls,1,1
+5,Email Sent,emails,1,1
+6,Website Visit,website,1,1
+7,Form Submission,forms,1,1
+8,Review Posted,reviews,1,1
+9,Follow-up Call,follow_ups,1,1
+10,Meeting Scheduled,meetings,1,1

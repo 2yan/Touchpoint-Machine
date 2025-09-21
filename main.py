@@ -18,7 +18,7 @@ testing = False
 
 def get_config():  # WE WANT TO Re-write this to not use XLS and instead use a format better suited for git diffs.
     #data =pd.read_csv('config.txt', sep = '\t')
-    data = pd.read_excel('config.xls')
+    data = pd.read_csv('config.csv')
     data = data.fillna('')
 
     # Cleans up values where the data starts with 
