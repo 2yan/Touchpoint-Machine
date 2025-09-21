@@ -1,0 +1,2 @@
+table_name = "DATABASE.SCHEMA.TOUCHPOINTS_SOURCE"
+warehouse = 'YOUR_WAREHOUSE'

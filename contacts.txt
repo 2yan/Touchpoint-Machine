@@ -1,0 +1,4 @@
+Analyst1	analyst1@yourcompany.com
+Analyst2	analyst2@yourcompany.com
+Analyst3	analyst3@yourcompany.com
+Analyst4	analyst4@yourcompany.com

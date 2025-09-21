@@ -1,0 +1,9 @@
+Touchpoints main script produce the following error:
+
+${e}
+
+
+Sincerely,
+Your Analytics Server
+server@yourcompany.com
+Analytics & Reporting | Your Company

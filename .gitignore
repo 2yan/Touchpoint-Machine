@@ -1,0 +1,10 @@
+.snowflake_creds.json
+.*creds.json
+*.*~
+__pycache__/*
+*.pyc
+*/*.pyc
+*.twbr
+venv/
+interactions.log
+creds.txt
