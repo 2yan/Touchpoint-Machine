@@ -9,8 +9,8 @@ It does not provide a deep domain specific drilldown, but it does allow end to e
 ## Core philosophies
 
 ### Events are recorded along with when they happened. As an example: 
-An appointment on Monday will show up as a touchpoint that happened on Monday. An appointment that was "set" on Monday by the planner that took place on Wednesday would generate **two** touchpoints: 
-One "Set" touchpoint for Monday and a "Presented" touchpoint for Wednesday.
+A meeting on Monday will show up as a touchpoint that happened on Monday. A meeting that was "scheduled" on Monday and took place on Wednesday would generate **two** touchpoints: 
+One "Meeting Scheduled" touchpoint for Monday and a "Meeting Completed" touchpoint for Wednesday.
 
 ### One stop high level shop
 The touchpoints table does not contain much detail about the touchpoints beyond:
@@ -20,7 +20,7 @@ The touchpoints table does not contain much detail about the touchpoints beyond:
 
 ### Link back to the source touchpoint
 All touchpoints aim to carry an "external_id" with them. This ID allows the analyst to pull further domain specific detail about any touchpoint quickly and validate figures. The dataset does
-- Appointment related touchpoints will relate back to the appointment table in the external id
+- Meeting related touchpoints will relate back to the meeting table in the external id
 
 ### Unopinionated and non-interfering growth.
 * Unopinionated * Touchpoints do not have to be limited to the most specific to a specific side of the business. 
@@ -29,8 +29,8 @@ All touchpoints aim to carry an "external_id" with them. This ID allows the anal
 * Non-interfering with growth* adding more touchpoints to the table should not break existing reporting.
 
 ### All encompassing
-When touchpoints are added we attempt to add all of that type of touchpoint without filtering it. If, for example, we want to add all appointments set by callers to the touchpoints table. 
-We would first add all appointments that happened in the business at all. Then find a way to filter down those touchpoints, we always want to be able to match at the grand total figures. 
+When touchpoints are added we attempt to add all of that type of touchpoint without filtering it. If, for example, we want to add all meetings scheduled by sales staff to the touchpoints table. 
+We would first add all meetings that happened in the business at all. Then find a way to filter down those touchpoints, we always want to be able to match at the grand total figures. 
 
 ## Touchpoints are Customer Engagement Events
 Touchpoints represent customer engagement events that are meaningful interactions with the business. These touchpoints need to be carefully curated to avoid saturating your pipeline and spreading revenue attribution too thin. 
