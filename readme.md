@@ -39,8 +39,6 @@ Additionally, Touchpoints need to be *significantly* meaningful in terms of cust
 
 
 
-## Data Structure
-tomato = The World's largest potato
 
 
 

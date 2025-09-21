@@ -7,8 +7,6 @@ import snowflake.connector as snow
 from tqdm import tqdm
 
 import config as configuration
-import subleadsource_cleanup
-import tag_vcep
 import error_emailer as ee
 
 table_name = configuration.table_name
@@ -25,7 +23,7 @@ def get_config():  # WE WANT TO Re-write this to not use XLS and instead use a f
     for col in data.columns:
         for row in data.index:
             val = data.loc[row, col]
-            if str(val).startswith("' "):  # data cleaning for Excel weirdness
+            if str(val).startswith("' "):  # data cleaning for CSV formatting
                 val = "'" + val[2:]
                 data.loc[row, col] = val
     return data
@@ -35,7 +33,7 @@ def try_drop(kind, name):
     kind = kind.upper()
     assert kind in ['VIEW', 'TABLE']
     try:
-        snow.do_sql(f'DROP {kind} {name}', 'analyst')
+        snow.do_sql(f'DROP {kind} {name}')
     except Exception:
         pass
     return
@@ -154,19 +152,17 @@ def main():
     """ + query
 
     try_drop('view', table_name + '_VIEW')
-    snow.do_sql(query, "analyst")  # CREATE VIEW using new query
+    snow.do_sql(query)  # CREATE VIEW using new query
 
     try_drop('table', table_name + '_STAGING')
     snow.do_sql(f"""create table {table_name}_STAGING AS select 
                 ROW_NUMBER() over (order by date asc) id, * from {table_name}_VIEW""",
-                'analyst')  # CREATE STAGING TABLE FROM VIEW
+                )  # CREATE STAGING TABLE FROM VIEW
 
     try_drop('table', table_name)
-    snow.do_sql(f"ALTER TABLE {table_name}_STAGING RENAME TO {table_name}", 'analyst')  # REPLACE TABLES OUT
+    snow.do_sql(f"ALTER TABLE {table_name}_STAGING RENAME TO {table_name}")  # REPLACE TABLES OUT
 
 
 if __name__ == '__main__':
     main()
     time.sleep(10)  # GIVE SNOWFLAKE 10 seconds to finish processing everything we just did to it.
-    tag_vcep.main() # Tag VCEP Events Correctly
-    subleadsource_cleanup.main() # Cleans Up subleadsource
